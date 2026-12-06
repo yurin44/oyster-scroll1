@@ -1,0 +1,300 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  color: #16323a;
+  background-color: #e6f4f5;
+  overflow-x: hidden;
+}
+
+/* 1. オープニング */
+.hero {
+  height: 100vh;
+  background: linear-gradient(180deg, #b8e8ec 0%, #7ad1db 100%);
+  position: relative;
+}
+
+.hero-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-logo {
+  width: min(85vw, 680px);
+  margin: 0;
+}
+
+.hero-logo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 48px;
+  background: #16323a;
+  margin: 8px auto 0;
+}
+
+/* 2. メインステージ */
+.sea-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sea-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #6ccbd6 0%, #2b8fa3 100%);
+  z-index: 0;
+}
+
+.stage-visual {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 1080px);
+}
+
+/* めくれるクイズカード */
+.quiz-overlay {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  text-align: center;
+  width: min(90vw, 480px);
+}
+
+.quiz-label {
+  background: rgba(255, 255, 255, 0.92);
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  margin-bottom: 14px;
+}
+
+.flip-card {
+  perspective: 1000px;
+  cursor: pointer;
+  height: 96px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateX(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.flip-front {
+  background: #ffcf56;
+  color: #16323a;
+  font-weight: bold;
+  font-size: 1.1rem;
+  border: 2px dashed #d49b1a;
+}
+
+.flip-back {
+  background: #ffffff;
+  color: #0e6f7c;
+  transform: rotateX(180deg);
+}
+
+.flip-back strong {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.flip-back small {
+  color: #555;
+  font-size: 0.8rem;
+}
+
+/* 解説キャプション */
+.stage-caption {
+  position: absolute;
+  bottom: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 18px 28px;
+  border-radius: 14px;
+  width: min(90vw, 520px);
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.stage-caption h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+  color: #0e6f7c;
+}
+
+.stage-caption p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+/* 3. 数字カウントアップ */
+.volume-section {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #f4fbfb;
+  padding: 24px;
+}
+
+.volume-lead {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.volume-counter {
+  font-size: clamp(4.5rem, 12vw, 8rem);
+  font-weight: 900;
+  color: #0e6f7c;
+  line-height: 1;
+  margin-bottom: 24px;
+}
+
+.volume-counter .unit {
+  font-size: 0.45em;
+  margin-left: 8px;
+}
+
+.volume-note {
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* 4. フィナーレ */
+.finale {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #fffdf8;
+  padding: 60px 24px;
+}
+
+.plate-visual {
+  width: min(88vw, 760px);
+  margin: 0 auto 24px;
+}
+
+.finale-text h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+  margin-bottom: 16px;
+}
+
+.finale-text p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #4a5558;
+}
+
+/* 5. 出典フッター */
+.site-footer {
+  background-color: #16323a;
+  color: #e6f4f5;
+  padding: 48px 24px 64px;
+  font-size: 0.88rem;
+}
+
+.footer-inner {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.citation-heading {
+  font-weight: bold;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(230, 244, 245, 0.25);
+}
+
+.citation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.citation-item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  line-height: 1.6;
+}
+
+.citation-item dt {
+  min-width: 72px;
+  font-weight: bold;
+  color: #8fd3dc;
+}
+
+.citation-item dd {
+  flex: 1;
+  word-break: break-all;
+}
+
+.citation-item a {
+  color: #b8e8ec;
+  text-decoration: underline;
+}
+
+.citation-item a:hover {
+  color: #ffffff;
+}

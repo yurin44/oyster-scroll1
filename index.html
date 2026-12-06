@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カキのおしごと</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. オープニング（タイトルSVG中央配置） -->
+  <header class="hero" id="hero">
+    <div class="hero-inner">
+      <h1 class="hero-logo">
+        <img src="title-logo.svg" alt="カキのおしごと">
+      </h1>
+      <div class="scroll-cue">
+        <span>SCROLL</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. メインステージ（登場〜めくれるクイズ〜2回のろ過浄化） -->
+  <section id="sea-stage" class="sea-stage">
+    <div class="sea-bg" id="sea-bg"></div>
+
+    <!-- Lottie（scene-oyster.json）を描画する箱 -->
+    <div class="stage-visual" id="oyster-lottie"></div>
+
+    <!-- めくれるクイズカード -->
+    <div class="quiz-overlay" id="quiz-box">
+      <p class="quiz-label">Q. 実は「海の掃除屋」とも呼ばれる牡蠣。<br>どんな働きをしている？</p>
+      <div class="flip-card" id="flip-card" role="button" tabindex="0">
+        <div class="flip-card-inner">
+          <div class="flip-front">
+            <span>👆 タップして答えをめくる</span>
+          </div>
+          <div class="flip-back">
+            <strong>A. 海の水をろ過してきれいにする！</strong>
+            <small>↓ スクロールしてろ過の様子を見てみよう</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 解説キャプション -->
+    <div class="stage-caption" id="cap-filter-1">
+      <h3>1. プランクトンや濁りを吸い込む</h3>
+      <p>殻をわずかに開き、海中の汚れやプランクトンを水ごと吸い込みます。</p>
+    </div>
+    <div class="stage-caption" id="cap-filter-2">
+      <h3>2. ろ過してきれいな水を吐き出す</h3>
+      <p>エラで汚れだけをこし取り、透き通った水を海へ戻します。</p>
+    </div>
+    <div class="stage-caption" id="cap-clean">
+      <h3>豊かな海がよみがえる</h3>
+      <p>光が海底まで届くようになり、海藻が育ち、小魚たちが集まります。</p>
+    </div>
+  </section>
+
+  <!-- 3. ろ過量300Lのカウントアップ -->
+  <section id="volume-section" class="volume-section">
+    <div class="volume-inner">
+      <p class="volume-lead">たった1粒の牡蠣が、1日にきれいにできる海の量は…</p>
+      <div class="volume-counter">
+        <span id="liter-num">0</span><span class="unit">L</span>
+      </div>
+      <p class="volume-note" id="volume-note">
+        2Lペットボトル <strong>約150本分</strong>！<br>
+        私たちが眠っている間も、休まず海をろ過し続けています。
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. フィナーレ（お皿→葉っぱ→レモン→カキの盛り付け） -->
+  <section id="finale" class="finale">
+    <div class="finale-inner">
+      <!-- Lottie（scene-plate.json）を描画する箱 -->
+      <div class="plate-visual" id="plate-lottie"></div>
+      <div class="finale-text" id="finale-text">
+        <h2>きれいな海が育んだ、最高のごちそう。</h2>
+        <p>海をきれいにする牡蠣の働きは、そのまま私たちの食卓の豊かさにつながっています。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 出典フッター -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="citation-heading">出典・参考文献</p>
+      <dl class="citation-list">
+        <div class="citation-item">
+          <dt>資料名</dt>
+          <dd>漁業・漁村の有する多面的機能について（水質浄化機能）</dd>
+        </div>
+        <div class="citation-item">
+          <dt>発行元</dt>
+          <dd>水産庁</dd>
+        </div>
+        
+        <div class="citation-item">
+          <dt>URL</dt>
+          <dd>
+            <a href="https://www.jfa.maff.go.jp/j/kikaku/tamenteki/kaisetu/gyogyou_katudou/" target="_blank" rel="noopener noreferrer">
+              https://www.jfa.maff.go.jp/j/kikaku/tamenteki/kaisetu/gyogyou_katudou/
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </div>
+  </footer>
+
+  <!-- ライブラリの読み込み（GSAP・ScrollTrigger・lottie-web） -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <script src="functions.js"></script>
+</body>
+</html>
